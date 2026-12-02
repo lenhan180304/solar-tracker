@@ -1051,8 +1051,8 @@ function render(d){
   setText('qTL',d.ldrTL); setText('qTR',d.ldrTR); setText('qBL',d.ldrBL); setText('qBR',d.ldrBR);
   bar('bTL',d.ldrTL,1000); bar('bTR',d.ldrTR,1000); bar('bBL',d.ldrBL,1000); bar('bBR',d.ldrBR,1000);
   setText('dH',(d.diffH>0?'+':'')+d.diffH); setText('dV',(d.diffV>0?'+':'')+d.diffV); setText('avgL',d.avgLight);
-  const eh=Math.abs(Number(d.errorH)),ev=Math.abs(Number(d.errorV));
-  const errPct=(isFinite(eh)&&isFinite(ev))?Math.max(eh,ev)*100:null;
+  const eh=Math.abs(Number(d.diffH)),ev=Math.abs(Number(d.diffV));   // sai lệch ngang/dọc đã tính sẵn theo %
+  const errPct=(isFinite(eh)&&isFinite(ev))?Math.max(eh,ev):null;
   setText('trkErr',errPct==null?dash:errPct.toFixed(1)+' %'); setText('msErr',errPct==null?dash:errPct.toFixed(1)+' %');
   const sc=$('sunCenter'); if(sc){const ox=Math.max(-40,Math.min(40,(Number(d.diffH)||0)/20)),oy=Math.max(-40,Math.min(40,-(Number(d.diffV)||0)/20));const tf='translate(calc(-50% + '+ox.toFixed(0)+'px),calc(-50% + '+oy.toFixed(0)+'px))';if(sc.style.transform!==tf)sc.style.transform=tf}
   setText('offsets',[d.offTL,d.offTR,d.offBL,d.offBR].map(v=>v==null?'N/A':v).join(' / '));

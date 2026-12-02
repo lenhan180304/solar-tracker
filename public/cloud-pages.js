@@ -101,7 +101,7 @@
       txt('setChgNow', d.inaBattery ? num(d.batteryCurrent, 3) + ' A · ' + t : 'Không khả dụng (INA219 ắc quy)');
     }
     // Bám nắng: sai lệch so với ngưỡng thật của firmware (HOLD ≤ 3 %, chỉnh lại > 5 %)
-    var eh = Math.abs(Number(d.errorH)) * 100, ev = Math.abs(Number(d.errorV)) * 100, m = Math.max(eh, ev), bal, bk;
+    var eh = Math.abs(Number(d.diffH)), ev = Math.abs(Number(d.diffV)), m = Math.max(eh, ev), bal, bk;
     if (!isFinite(m)) { bal = '—'; bk = 'ph-sub'; }
     else if (d.isNight) { bal = 'Ban đêm: không bám nắng'; bk = 'ph-sub'; }
     else if (m <= 3) { bal = 'Cân bằng (≤ 3 %)'; bk = 'ph-sub ok'; }

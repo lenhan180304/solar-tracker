@@ -41,7 +41,7 @@ const DEVICES = (env.DEVICES || 'tracker01:Solar Tracker 01').split(',').map(s =
 const DEVICE_IDS = new Set(DEVICES.map(d => d.id));
 
 if (JWT_SECRET.length < 32) { console.error('JWT_SECRET phải dài >= 32 ký tự'); process.exit(1); }
-if (!env.MQTT_URL) { console.error('Thiếu MQTT_URL (vd: mqtts://xxxx.s1.eu.hivemq.cloud:8883)'); process.exit(1); }
+if (!env.MQTT_URL) { console.error('Thiếu MQTT_URL (vd: mqtts://xxxx.ala.eu-central-1.emqxsl.com:8883)'); process.exit(1); }
 
 const store = makeStore(env.DATABASE_URL);
 const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(16).toString('hex'), 12);

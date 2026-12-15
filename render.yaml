@@ -21,9 +21,9 @@ services:
         value: "30"
       - key: DEVICES
         value: "tracker01:Solar Tracker 01"
-      - key: MQTT_URL          # mqtts://<cluster>.s1.eu.hivemq.cloud:8883
+      - key: MQTT_URL          # mqtts://<deployment>.ala.eu-central-1.emqxsl.com:8883
         sync: false
-      - key: MQTT_USER         # credential "backend" trên HiveMQ
+      - key: MQTT_USER         # tài khoản "backend" trên EMQX
         sync: false
       - key: MQTT_PASS
         sync: false

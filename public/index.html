@@ -361,8 +361,8 @@
 
   <section class="panel report only-cloud" id="rptCard">
     <div class="rp-intro">
-      <h2><svg class="ic"><use href="#i-down"/></svg>Xuất báo cáo Excel – điện áp</h2>
-      <p>Chỉ điện áp đo được của tấm pin và ắc quy. File gồm 4 sheet: <b>SUMMARY</b> (thống kê), <b>PV VOLTAGE</b>, <b>BATTERY VOLTAGE</b> (Date · Time · Voltage) và <b>VOLTAGE CHARTS</b> (2 biểu đồ theo thời gian). Khoảng 6 tháng và 1 năm dùng trung bình theo giờ, có ghi rõ trong file.</p>
+      <h2><svg class="ic"><use href="#i-down"/></svg>Xuất báo cáo Excel (V · A · W)</h2>
+      <p>Điện áp, dòng điện và công suất của tấm pin và ắc quy. File gồm sheet <b>TỔNG QUAN</b> và mỗi ngày một sheet riêng (thống kê, 3 biểu đồ, bảng dữ liệu). Khoảng 6 tháng và 1 năm chia sheet theo tháng và dùng trung bình theo giờ, có ghi rõ trong file.</p>
       <div class="segc rpt-quick" id="rptRanges" role="radiogroup" aria-label="Khoảng thời gian báo cáo">
         <button class="cpill active" type="button" role="radio" aria-checked="true" data-r="7d" onclick="rptPick('7d')">7 ngày</button><button class="cpill" type="button" role="radio" aria-checked="false" data-r="1m" onclick="rptPick('1m')">1 tháng</button><button class="cpill" type="button" role="radio" aria-checked="false" data-r="6m" onclick="rptPick('6m')">6 tháng</button><button class="cpill" type="button" role="radio" aria-checked="false" data-r="1y" onclick="rptPick('1y')">1 năm</button>
       </div>

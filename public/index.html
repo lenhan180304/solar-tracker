@@ -139,6 +139,7 @@
         <div><dt>Điện áp</dt><dd><span class="num" id="pvV">—</span><small>V</small></dd></div>
         <div><dt>Dòng điện</dt><dd><span class="num" id="pvI">—</span><small>A</small></dd></div>
         <div class="wide"><dt>MPPT</dt><dd class="txt" id="mpptState">—</dd></div>
+        <div class="wide"><dt>Công suất lớn nhất (Pmax)</dt><dd class="txt num" id="mpptPmax">—</dd></div>
       </dl>
     </section>
 
@@ -431,6 +432,7 @@
         <div><dt>Cường độ sáng trung bình</dt><dd><span class="stat-num num" id="avgL">—</span></dd></div>
         <div><dt>Ngưỡng giữ yên / chỉnh lại (firmware)</dt><dd class="num">≤ 3 % / &gt; 5 %</dd></div>
         <div><dt>Công suất PV hiện tại</dt><dd class="num" id="msMpptP">—</dd></div>
+        <div><dt>Công suất lớn nhất khi MPPT (Pmax)</dt><dd class="num" id="msPmax">—</dd></div>
       </dl>
       <p class="hint">ΔH điều khiển Motor 2 (xoay), ΔV điều khiển Motor 1 (nghiêng). Sai lệch ≤ 3 %: trục đó vào HOLD (giữ yên); > 5 %: chỉnh tinh; > 22 %: chỉnh thô. Thuật toán chạy trên ESP32, trang này chỉ hiển thị.</p>
     </section>
@@ -1092,8 +1094,11 @@ function render(d){
   else{tt=tsr||'N/A';tc='status-ok'}
   setText('trackStat',tt); setCls('trackStat',tc); setText('trackStatDash',tt); setText('trackStatDash2',tt);
   const mpptRun=pvOk&&(tsr.includes('Pmax')||tsr.includes('P&O'));
+  const pmx=Number(d.mpptPmax), pmOk=pvOk&&isFinite(pmx)&&pmx>0, mpptTxt=tt+(pmOk?' · Pmax '+f(pmx,2)+' W':'');
+  const pmTxt=!pmOk?(pvOk&&pmx===0&&!mpptRun?'Chưa vào MPPT':dash):f(pmx,2)+' W'+(mpptRun?'':' (lần MPPT trước)');
+  setText('mpptPmax',pmTxt); setText('msPmax',pmTxt);
   setText('mpptState',!pvOk?'KHÔNG KHẢ DỤNG (cần INA219 PV)':(mpptRun?tt:'CHƯA VÀO GIAI ĐOẠN MPPT'));
-  setText('pfMppt',!pvOk?'Không khả dụng':(mpptRun?tt:'Chưa chạy (đang dùng LDR)'));
+  setText('pfMppt',!pvOk?'Không khả dụng':(mpptRun?mpptTxt:'Chưa chạy (đang dùng LDR)'));
   setText('msMppt',!pvOk?'KHÔNG KHẢ DỤNG (cần INA219 PV)':(mpptRun?tt:'CHƯA VÀO GIAI ĐOẠN MPPT')); setText('msTrack',tsr?tt:dash);
   setText('msMpptP',pvOk?f(pp,2)+' W':dash);
 
@@ -1170,7 +1175,7 @@ function render(d){
   ovSet('ovWifi',wifiK,wifiV,wifiD); ovSet('ovCloud',cloudK,cloudV,cloudD);
   if(!pvOk)ovSet('ovMppt','na','KHÔNG KHẢ DỤNG','Cần INA219 PV');
   else if(d.isNight)ovSet('ovMppt','na','NGHỈ (NIGHT)','Ban đêm');
-  else if(mpptRun)ovSet('ovMppt','ok','ĐANG CHẠY',tt);
+  else if(mpptRun)ovSet('ovMppt','ok','ĐANG CHẠY',pmOk?'Pmax '+f(pmx,2)+' W':tt);
   else ovSet('ovMppt','na','CHỜ','Đang định hướng bằng LDR');
   if(d.eStop)ovSet('ovTrack','bad','E-STOP','Động cơ đã ngắt');
   else if(d.isNight)ovSet('ovTrack','warn','BAN ĐÊM',tt);
@@ -1234,7 +1239,7 @@ $('btnSimReal').addEventListener('click',()=>{
 function homeM2(){
   if(ENV!=='esp32'){toast('Dò gốc M2 chỉ dùng ở web LOCAL hoặc màn TFT (máy sẽ quay, cần người đứng cạnh).','warn',4500);return}
   if(lastData&&lastData.m2Homing){toast('Đang dò gốc M2...','info');return}
-  if(!confirm('Dò gốc M2: motor 2 sẽ quay tới công tắc gần nhất (góc hiện tại > 90° thì CT2 180°, còn lại CT1 0°), rồi về 90°. Bảo đảm không có vật cản. Tiếp tục?'))return;
+  if(!confirm('Dò gốc M2: motor 2 sẽ quay tới công tắc gần nhất (góc hiện tại > 90° thì CT2 180°, còn lại CT1 0°), bật ra 2° rồi chạy tiếp chế độ đang chạy (không về 90°). Bảo đảm không có vật cản. Tiếp tục?'))return;
   cmd('home_m2');
 }
 $('btnI2cScan').addEventListener('click',()=>{
